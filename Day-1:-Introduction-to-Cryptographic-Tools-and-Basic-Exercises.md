@@ -52,8 +52,8 @@ Frequency analysis relies on the observation that certain letters appear more fr
 ![image](https://github.com/user-attachments/assets/21cb1515-5fe5-49be-848d-28be07085ed7) Source: SAS Institute
 
 
-Frequency Analyze Tool: https://studio.code.org/s/frequency_analysis/lessons/1/levels/1
-Frequency Analyze Tool: https://crypto.interactive-maths.com/frequency-analysis-breaking-the-code.html
+> * Frequency Analyze Tool: https://studio.code.org/s/frequency_analysis/lessons/1/levels/1
+> * Frequency Analyze Tool: https://crypto.interactive-maths.com/frequency-analysis-breaking-the-code.html
 
 The Caesar Cipher’s simplicity made it easy to use but also easy to break once the method of frequency analysis was understood. Despite its vulnerability, the Caesar Cipher laid the groundwork for more complex encryption methods used in cryptography today.
 
