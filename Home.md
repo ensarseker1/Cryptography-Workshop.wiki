@@ -83,13 +83,13 @@ Welcome to the Cryptography-Workshop wiki!
 # Tools for the Workshop (All optional)
 
 **Materials Needed**
-* * Software: OpenSSL, Python with cryptographic libraries, CTF platform setup.
-* * Platforms: Zoom for live sessions, Slack for interaction, Cloud platforms for hands-on exercises.
-* * Resources: Pre-prepared datasets for encryption/decryption exercises, CTF challenge scripts.
+* Software: OpenSSL, Python with cryptographic libraries, CTF platform setup.
+* Platforms: Zoom for live sessions, Slack for interaction, Cloud platforms for hands-on exercises.
+* Resources: Pre-prepared datasets for encryption/decryption exercises, CTF challenge scripts.
 * Evaluation and Feedback
-* * Daily quizzes to reinforce learning objectives.
-* * Participation in practical exercises and group activities.
-* * Performance in the mini CTF competition.
+* Daily quizzes to reinforce learning objectives.
+* Participation in practical exercises and group activities.
+* Performance in the mini CTF competition.
 
 **Platforms for Live Sessions and Interaction**
 **1. Zoom:**
