@@ -1,12 +1,11 @@
 Welcome to the Cryptography-Workshop wiki!
 
 # Day 1: Introduction to Cryptographic Tools and Basic Exercises
-
-Objectives:
+**Objectives:**
 * Familiarize students with essential cryptographic tools.
 * Teach basic encryption and decryption techniques.
 
-Agenda:
+**Agenda:**
 1. Welcome and Introduction (30 minutes)
 * Overview of the workshop objectives.
 * Introduction to cryptography and its importance.
@@ -21,10 +20,12 @@ Agenda:
 * Overview of the next session.
 
 # Day 2: Practical Exercises with AES and DES
-* Objectives:
+
+*** Objectives:**
 * * Deep dive into AES and DES algorithms.
 * * Practice encrypting and decrypting data and cracking weak ciphers.
-* Agenda:
+
+** Agenda:**
 1. Introduction to AES and DES (30 minutes)
 * Theoretical background of AES and DES.
 * Comparison of the two algorithms.
@@ -39,7 +40,8 @@ Agenda:
 * Hands-on exercises in cracking weak symmetric ciphers (CTF style challenges).
 
 # Day 3: RSA Encryption, Digital Signatures, and CTF Challenges
-* Objectives:
+
+*** Objectives:**
 * * Understand and implement RSA encryption and digital signatures.
 * * Solve RSA-based CTF challenges.
 * Agenda:
