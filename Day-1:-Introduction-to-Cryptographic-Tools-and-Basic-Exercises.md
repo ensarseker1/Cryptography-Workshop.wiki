@@ -4,7 +4,7 @@
 
 ![image](https://github.com/user-attachments/assets/f4e3c8f5-6417-40a1-b7d5-0406ce852cee)
 
-**## The Core Concepts of Cryptography**
+## The Core Concepts of Cryptography**
 **Encryption:** The process of converting plaintext into ciphertext, making it inaccessible to unauthorized parties.
 
 **Decryption:** The reverse process, converting ciphertext back into plaintext.
@@ -47,7 +47,13 @@ To decrypt the message, the recipient simply reverses the shift. This basic encr
 
 Frequency analysis relies on the observation that certain letters appear more frequently in a given language. By comparing the frequency of letters in the encrypted message to the expected frequency in the language, a codebreaker can determine the shift used in the cipher and decode the message.
 
-![image](https://github.com/user-attachments/assets/ecde9905-1ad0-4e2f-b376-f11ee918398b)
+![image](https://github.com/user-attachments/assets/dca5233a-a14c-4835-9f3e-45b84aa0cd1c) Source: Wikipedia
+
+![image](https://github.com/user-attachments/assets/21cb1515-5fe5-49be-848d-28be07085ed7) Source: SAS Institute
+
+
+Frequency Analyze Tool: https://studio.code.org/s/frequency_analysis/lessons/1/levels/1
+Frequency Analyze Tool: https://crypto.interactive-maths.com/frequency-analysis-breaking-the-code.html
 
 The Caesar Cipher’s simplicity made it easy to use but also easy to break once the method of frequency analysis was understood. Despite its vulnerability, the Caesar Cipher laid the groundwork for more complex encryption methods used in cryptography today.
 
