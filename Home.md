@@ -21,9 +21,9 @@ Welcome to the Cryptography-Workshop wiki!
 
 # Day 2: Practical Exercises with AES and DES
 
-** Objectives:**
-* * Deep dive into AES and DES algorithms.
-* * Practice encrypting and decrypting data and cracking weak ciphers.
+**Objectives:**
+* Deep dive into AES and DES algorithms.
+* Practice encrypting and decrypting data and cracking weak ciphers.
 
 **Agenda:**
 1. Introduction to AES and DES (30 minutes)
@@ -42,8 +42,8 @@ Welcome to the Cryptography-Workshop wiki!
 # Day 3: RSA Encryption, Digital Signatures, and CTF Challenges
 
 **Objectives:**
-* * Understand and implement RSA encryption and digital signatures.
-* * Solve RSA-based CTF challenges.
+* Understand and implement RSA encryption and digital signatures.
+* Solve RSA-based CTF challenges.
 
 **Agenda:**
 1. Introduction to RSA Encryption (30 minutes)
@@ -62,8 +62,8 @@ Welcome to the Cryptography-Workshop wiki!
 # Day 4: Advanced Cryptographic Techniques and Mini CTF Competition
 
 **Objectives:**
-* * Explore advanced cryptographic techniques.
-* * Apply skills in a competitive CTF environment.
+* Explore advanced cryptographic techniques.
+* Apply skills in a competitive CTF environment.
 
 **Agenda:**
 1. Advanced Cryptographic Techniques (1.5 hours)
@@ -92,11 +92,11 @@ Welcome to the Cryptography-Workshop wiki!
 * * Performance in the mini CTF competition.
 
 **Platforms for Live Sessions and Interaction**
-1. Zoom:
+**1. Zoom:**
 * Used for live lectures and interactive discussions.
 * Features include breakout rooms for group exercises and hands-on sessions.
 * Screen sharing, whiteboard, and annotation tools for demonstrations.
-2. Slack:
+**2. Slack:**
 * For community interaction and ongoing communication.
 * Channels for different topics, Q&A sessions, and announcements.
 * Integration with other tools and bots for enhanced functionality.
