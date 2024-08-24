@@ -176,7 +176,7 @@ This property of XOR ensures the security of the one-time pad, maintaining the p
 <img width="613" alt="image" src="https://github.com/user-attachments/assets/3f61643f-5e7a-406a-b206-89ba1c51e611">
 <img width="808" alt="image" src="https://github.com/user-attachments/assets/ef80f4c1-c994-4cca-86f7-73fd1e0b2896">
 <img width="781" alt="image" src="https://github.com/user-attachments/assets/2ff43789-b11f-400f-be2c-34a366e7311b">
-<img width="716" alt="image" src="https://github.com/user-attachments/assets/be96526d-0e28-409c-a92f-da067da0f88a">
+<img width="749" alt="image" src="https://github.com/user-attachments/assets/698e0abc-5bfc-4489-8640-49b0e687223e">
 <img width="832" alt="image" src="https://github.com/user-attachments/assets/1df1fba3-052a-4984-af0b-a9522368409c">
 
 
