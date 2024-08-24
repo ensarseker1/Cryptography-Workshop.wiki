@@ -173,6 +173,16 @@ Observe that the original image only partially comes through, creating a visual 
 This property of XOR ensures the security of the one-time pad, maintaining the principle of perfect secrecy by preventing any information about the original data from leaking through encryption.
 
 # Questions
+1. Given two binary strings, complete the following logic operation:
+
+01100 XOR 10110
+
+A) 11010
+B) 00100
+C) 01010
+D) 11111
+E) 10000
+
 <img width="613" alt="image" src="https://github.com/user-attachments/assets/3f61643f-5e7a-406a-b206-89ba1c51e611">
 <img width="808" alt="image" src="https://github.com/user-attachments/assets/ef80f4c1-c994-4cca-86f7-73fd1e0b2896">
 <img width="781" alt="image" src="https://github.com/user-attachments/assets/2ff43789-b11f-400f-be2c-34a366e7311b">
