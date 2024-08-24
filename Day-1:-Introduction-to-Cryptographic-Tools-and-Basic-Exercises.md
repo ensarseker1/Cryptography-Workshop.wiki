@@ -173,6 +173,33 @@ Observe that the original image only partially comes through, creating a visual 
 This property of XOR ensures the security of the one-time pad, maintaining the principle of perfect secrecy by preventing any information about the original data from leaking through encryption.
 
 # Questions
+1. Given two binary strings, complete the following logic operation: 01100 XOR 10110
+
+A) 11010
+B) 00100
+C) 01010
+D) 11111
+E) 10000
+
+2. Given two binary strings, complete the following logic operation: 10011 XOR 00000
+
+A) 10011
+B) 11111
+C) 01100
+D) 00000
+E) 10101
+
+3. Given two binary strings, complete the following logic operation: 01011 AND 11001
+
+A) 00001
+B) 11011
+C) 01001
+D) 01011
+E) 00011
+
+
+Here are five questions based on the chapter along with their correct answers and explanations:
+
 1. Given two binary strings, complete the following logic operation:
 
 01100 XOR 10110
@@ -182,19 +209,48 @@ B) 00100
 C) 01010
 D) 11111
 E) 10000
+Answer: E) 11010
 
-<img width="613" alt="image" src="https://github.com/user-attachments/assets/3f61643f-5e7a-406a-b206-89ba1c51e611">
-<img width="808" alt="image" src="https://github.com/user-attachments/assets/ef80f4c1-c994-4cca-86f7-73fd1e0b2896">
-<img width="781" alt="image" src="https://github.com/user-attachments/assets/2ff43789-b11f-400f-be2c-34a366e7311b">
-<img width="749" alt="image" src="https://github.com/user-attachments/assets/698e0abc-5bfc-4489-8640-49b0e687223e">
-<img width="832" alt="image" src="https://github.com/user-attachments/assets/1df1fba3-052a-4984-af0b-a9522368409c">
+Explanation: XOR (Exclusive OR) compares two binary numbers bit by bit and returns 1 if the bits are different, and 0 if they are the same. The operation results in 11010.
 
+2. Given two binary strings, complete the following logic operation:
 
+10011 XOR 00000
 
+A) 10011
+B) 11111
+C) 01100
+D) 00000
+E) 10101
+Answer: A) 10011
 
+Explanation: XOR-ing any number with 00000 returns the original number, as XOR only flips bits that are different. Here, the result is 10011.
 
+3. Given two binary strings, complete the following logic operation:
 
+01011 AND 11001
 
+A) 00001
+B) 11011
+C) 01001
+D) 01011
+E) 00011
+Answer: C) 01001
 
+Explanation: The AND operation returns 1 only if both bits are 1; otherwise, it returns 0. The result is 01001.
 
+4. Given two binary strings, complete the following logic operation: 11110 OR 00101
 
+A) 11111
+B) 11101
+C) 00101
+D) 11110
+E) 00111
+
+5. Given two binary strings, complete the following logic operation: 11010 AND 11111
+
+A) 11010
+B) 10101
+C) 11111
+D) 00000
+E) 10011
