@@ -101,3 +101,40 @@ mwjcemcyrazdqlsomdbfljwnbij
 xpddsyoehxpceswtoxwbleecsax
 cnuetzywfn
 
+Hint 1: Polyalphabetic Review
+Hint 2: Holbein the Younger, The Ambassadors
+Hint 3: Multiplying by 2
+
+# Clue #3
+
+So you take a stroll to the train station...
+
+![image](https://github.com/user-attachments/assets/4fc5a1cb-abe5-46f1-ad83-68240462e52c)
+
+![image](https://github.com/user-attachments/assets/38a9695c-ee61-4156-8e9a-e86cf9a1ecf3)
+
+You don't see anything under the bench...
+
+![image](https://github.com/user-attachments/assets/7ce621a2-de70-4aa9-ba13-7b718c134c71)
+
+What's that over there?
+
+![image](https://github.com/user-attachments/assets/096e494d-fad3-4bc6-bbb9-250f5ebc5653)
+
+![image](https://github.com/user-attachments/assets/7ff17d02-8602-431e-b523-25cb6bcc261f)
+
+Transcript of the above message: 
+
+44541134541123335344541242 43424432514121231131135315 54425442444243443251415343 54324234411125513553341342 43225343114454345343225134 31421432513412533412155415 34513351444411225144425442 44441534512355154321345111 13112123514254315333214243 51445315341434512542531544 335154325341443 (cut off) 43513544
+
+Hint: Review Visual Telegraphs
+
+Questions
+
+![image](https://github.com/user-attachments/assets/d254a7e0-c9e6-48dd-bdd4-654cb4df9c5c)
+
+In clue #3 what street is mentioned as the safe house location?
+
+![image](https://github.com/user-attachments/assets/1b5858b0-2510-4149-b575-064b835a0857)
+
+
