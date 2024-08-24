@@ -213,3 +213,83 @@ B) 10101
 C) 11111
 D) 00000
 E) 10011
+
+## Modern Cryptography
+
+Modern cryptography is the backbone of secure communication in the digital age. Unlike classical cryptography, which relies on simple substitution or transposition methods, modern cryptography employs complex mathematical algorithms to protect data. These methods include symmetric and asymmetric encryption, hash functions, and digital signatures. They are designed to ensure data confidentiality, integrity, authentication, and non-repudiation across various applications such as online banking, e-commerce, and secure messaging. The field continuously evolves to counter emerging threats, making it crucial in safeguarding our digital world. 
+
+The Fundamental Theorem of Arithmetic
+
+![image](https://github.com/user-attachments/assets/5320cfb8-3cd2-4516-ad85-f015285218fb) Credit: [Michele Diodati](https://medium.com/not-zero/the-fundamental-theorem-of-arithmetic-3eed09a0cc6e)
+
+In prehistoric times, humans tracked time through repetitive natural patterns, like the sun and moon cycles. The lunar cycle, approximately 29 days, became the basis for the month. However, 29 is a prime number, meaning it cannot be divided into equal segments, symbolizing its "unbreakable" nature. This discovery of prime numbers led to a deeper understanding of number theory, particularly through Euclid's work in ancient Greece. Euclid established that any composite number can be broken down into a unique set of prime factors, forming the foundation of modern arithmetic. This fundamental principle states that every number has a unique prime factorization, much like a lock has a unique key, and no two numbers share the same prime factors.
+
+![image](https://github.com/user-attachments/assets/433d9df9-b1d2-4623-89fa-7306f0ae74e0)
+
+## Public Key Cryptography
+
+Public key cryptography, also known as asymmetric cryptography, is a method that uses a pair of keys—a public key and a private key—to secure communications. The public key, which can be shared openly, is used for encrypting data, while the private key, kept secret by the owner, is used for decrypting it. This system enables secure data exchange, digital signatures, and authentication without the need to share private keys. The security of public key cryptography relies on complex mathematical problems, such as factoring large prime numbers, which are computationally infeasible to solve within a reasonable time frame.
+
+One of the most well-known public key cryptography systems is the RSA algorithm, named after its inventors Rivest, Shamir, and Adleman. RSA is widely used in securing sensitive data, including in SSL/TLS for secure web browsing, digital signatures, and email encryption.
+
+Key Concepts:
+* Asymmetric Encryption: Utilizes two keys—one public and one private.
+* Security: Based on difficult mathematical problems, making unauthorized decryption virtually impossible without the private key.
+* Applications: Includes SSL/TLS, digital signatures, email encryption, and secure file transfer.
+
+Public key cryptography is a cornerstone of modern digital security, enabling secure communications in an increasingly connected world.
+
+![image](https://github.com/user-attachments/assets/ef2108f9-35f7-46d8-a4d0-922a9ab5dbee)
+
+Asymmetric encryption, also known as public key cryptography, is a method of securing data using two different keys: a public key and a private key. Here’s how it works:
+
+* **Key Pair Generation:** Each user generates a pair of keys—a public key and a private key. The public key can be shared with anyone, while the private key is kept secret.
+
+* **Encryption:** When someone wants to send you a secure message, they use your public key to encrypt the message. This means that only the person who has the corresponding private key (you) can decrypt and read the message.
+
+* **Decryption:** To read the encrypted message, you use your private key. Since the private key is not shared with anyone, only you can decrypt the message, ensuring its security.
+
+* **Security:** The security of asymmetric encryption relies on the fact that even if someone has the public key, they cannot decrypt the message without the private key. The mathematical relationship between the keys makes it computationally infeasible to derive the private key from the public key.
+
+Example:
+* **Public Key:** Imagine a locked mailbox that everyone can put letters into, but only you have the key to unlock it and read the letters.
+* **Private Key:** The key to the mailbox is only in your possession, ensuring that only you can access the contents.
+
+Applications:
+Asymmetric encryption is widely used for secure communication, digital signatures, and authentication in various online activities, including secure websites (SSL/TLS), encrypted emails, and cryptocurrency transactions.
+
+This system is foundational to modern digital security because it allows for secure data exchange without the need to share a secret key, reducing the risk of key compromise.
+
+## The Discrete Logarithm 
+
+<img width="739" alt="image" src="https://github.com/user-attachments/assets/2d40584f-685f-4f07-825b-e8d81dc6361d">
+
+<img width="797" alt="image" src="https://github.com/user-attachments/assets/2aff5680-68d2-4da1-a6a8-ee9196ffc006">
+
+## Diffie-hellman Key Exchange
+
+![image](https://github.com/user-attachments/assets/662453ea-58ad-4ed0-844a-0819c1bcb641)
+
+<img width="731" alt="image" src="https://github.com/user-attachments/assets/22d40d0b-6eca-400a-9fc3-6c254b082a4f">
+
+<img width="821" alt="image" src="https://github.com/user-attachments/assets/4f0f4fd2-9d8f-47ed-a20c-05d005776fa9">
+
+RSA (Rivest-Shamir-Adleman)
+
+![image](https://github.com/user-attachments/assets/e1125d2c-bbc5-479a-9eb0-9b6c7221c862)
+
+<img width="778" alt="image" src="https://github.com/user-attachments/assets/35b9bfdb-c934-48b4-a82f-d48c2dd6f442">
+
+<img width="790" alt="image" src="https://github.com/user-attachments/assets/7aacf37f-8226-49d4-81b5-d914e39e1196">
+
+## Euler's Totient Function
+
+<img width="802" alt="image" src="https://github.com/user-attachments/assets/5dd53b2e-a747-46bb-ab40-1a81005149ac">
+
+Importance in Cryptography:
+Euler's Totient Function is crucial in RSA encryption for determining the private key, as it helps in generating the decryption key in the RSA algorithm.
+
+<img width="801" alt="image" src="https://github.com/user-attachments/assets/9aab82e5-6b89-4105-a1ee-8ce415648789">
+
+<img width="842" alt="image" src="https://github.com/user-attachments/assets/1191a549-5d07-4340-9a93-fe80ec551124">
+
