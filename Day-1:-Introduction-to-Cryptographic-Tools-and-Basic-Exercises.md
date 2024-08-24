@@ -198,47 +198,6 @@ D) 01011
 E) 00011
 
 
-Here are five questions based on the chapter along with their correct answers and explanations:
-
-1. Given two binary strings, complete the following logic operation:
-
-01100 XOR 10110
-
-A) 11010
-B) 00100
-C) 01010
-D) 11111
-E) 10000
-Answer: E) 11010
-
-Explanation: XOR (Exclusive OR) compares two binary numbers bit by bit and returns 1 if the bits are different, and 0 if they are the same. The operation results in 11010.
-
-2. Given two binary strings, complete the following logic operation:
-
-10011 XOR 00000
-
-A) 10011
-B) 11111
-C) 01100
-D) 00000
-E) 10101
-Answer: A) 10011
-
-Explanation: XOR-ing any number with 00000 returns the original number, as XOR only flips bits that are different. Here, the result is 10011.
-
-3. Given two binary strings, complete the following logic operation:
-
-01011 AND 11001
-
-A) 00001
-B) 11011
-C) 01001
-D) 01011
-E) 00011
-Answer: C) 01001
-
-Explanation: The AND operation returns 1 only if both bits are 1; otherwise, it returns 0. The result is 01001.
-
 4. Given two binary strings, complete the following logic operation: 11110 OR 00101
 
 A) 11111
