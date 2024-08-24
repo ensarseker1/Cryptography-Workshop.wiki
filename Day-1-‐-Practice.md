@@ -72,7 +72,7 @@ You are in luck, you have found clue #1, an encrypted message:
 
 Can you break the encryption?
 
-# Clue #2
+# Clue#2
 
 Before leaving the hotel you notice something else...
 
@@ -105,7 +105,7 @@ Hint 1: Polyalphabetic Review
 Hint 2: Holbein the Younger, The Ambassadors
 Hint 3: Multiplying by 2
 
-# Clue #3
+# Clue#3
 
 So you take a stroll to the train station...
 
@@ -133,8 +133,12 @@ Questions
 
 ![image](https://github.com/user-attachments/assets/d254a7e0-c9e6-48dd-bdd4-654cb4df9c5c)
 
-In clue #3 what street is mentioned as the safe house location?
+In clue #3, what street is mentioned as the safe house location?
 
 ![image](https://github.com/user-attachments/assets/1b5858b0-2510-4149-b575-064b835a0857)
 
-
+A. 1st ave
+B. 4th street
+C. 5th street
+D. 2nd crescent
+E. 3rd ave
