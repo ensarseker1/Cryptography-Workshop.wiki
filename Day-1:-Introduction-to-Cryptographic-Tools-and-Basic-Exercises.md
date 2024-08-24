@@ -4,7 +4,7 @@
 
 ![image](https://github.com/user-attachments/assets/f4e3c8f5-6417-40a1-b7d5-0406ce852cee)
 
-## The Core Concepts of Cryptography**
+## The Core Concepts of Cryptography
 **Encryption:** The process of converting plaintext into ciphertext, making it inaccessible to unauthorized parties.
 
 **Decryption:** The reverse process, converting ciphertext back into plaintext.
