@@ -211,11 +211,199 @@ Now, both of you have shared enough information securely to start sending messag
 By the end of this process, you and your friend have set up a secure method to talk to each other without anyone else being able to listen in. That’s essentially what happens in secure communications like HTTPS!
 
 
-> [The Illustrated TLS 1.2 Connection](https://tls12.xargs.org/) - Every byte explained and reproduced
-> [The Illustrated TLS 1.3 Connection](https://tls13.xargs.org/) - Every byte explained and reproduced
+> * [The Illustrated TLS 1.2 Connection](https://tls12.xargs.org/) - Every byte explained and reproduced
+> * [The Illustrated TLS 1.3 Connection](https://tls13.xargs.org/) - Every byte explained and reproduced
+
+# Hacking Cryptographic Vulnerabilities
+![image](https://github.com/user-attachments/assets/95cfc5fa-6f91-4e55-b707-c22a0ece4050)
+
+## Understanding Downgrade Attacks
+A downgrade attack is a type of cybersecurity attack where an attacker forces a network connection to fall back to an older, less secure version of a protocol. This often happens when newer versions of protocols provide stronger security, but older versions are still supported for compatibility reasons. By exploiting this, attackers can compromise the security of the connection.
+
+**How a Downgrade Attack Works:**
+* **Initial Connection Attempt:** A client (like a web browser) attempts to establish a secure connection with a server using the most recent and secure protocol version available, such as TLS 1.2 or TLS 1.3.
+* **Interception by Attacker:** An attacker positioned between the client and server (a Man-in-the-Middle attacker) intercepts this connection attempt.
+* **Protocol Downgrade:** The attacker then manipulates the communication to convince the client and server that they should use an older, less secure protocol version, such as TLS 1.0 or even SSL 3.0.
+* **Establishment of a Weakened Connection:** The server and client, thinking they are operating under normal conditions, agree to use the downgraded protocol.
+* **Exploitation:** The attacker can now exploit known vulnerabilities in the older protocol to decrypt or tamper with the communication between the client and server.
+
+**Example: SSL/TLS Downgrade Attack**
+In the context of SSL/TLS, a downgrade attack might force a connection that should have used TLS 1.2 (a more secure version) to use SSL 3.0 (an older, less secure version). SSL 3.0 is vulnerable to several known attacks, such as the POODLE attack, which allows attackers to decrypt parts of the data transmitted over the connection.
+
+**Impact of Downgrade Attacks:**
+* **Compromised Security:** By forcing the use of outdated protocols, attackers can exploit known vulnerabilities that have been patched in newer versions. This undermines the security guarantees provided by modern cryptographic protocols.
+
+* **Data Breaches:** Sensitive information transmitted over the compromised connection can be intercepted and decrypted by attackers, leading to potential data breaches.
+
+* **Trust Exploitation:** Downgrade attacks exploit the trust that clients and servers have in the security of the protocols they are using, leading to a false sense of security.
+
+**Prevention of Downgrade Attacks:**
+* **Disable Old Protocols:** Servers and clients should disable support for outdated and insecure protocols like SSL 3.0 and older versions of TLS. This ensures that connections cannot be downgraded to these vulnerable versions.
+
+* **Strict Transport Security:** Implement HTTP Strict Transport Security (HSTS), which helps prevent downgrade attacks by ensuring that browsers only connect to a server using secure connections (e.g., HTTPS).
+
+* **Protocol Negotiation Security:** Use mechanisms such as TLS_FALLBACK_SCSV, which prevents protocol downgrades by detecting and rejecting fallback attempts to older, less secure protocols.
+
+Downgrade attacks are a serious threat to the security of online communications. They exploit the need for backward compatibility to weaken the encryption protecting data. By understanding and mitigating these attacks, organizations can ensure that their communications remain secure.
+
+**Common Types of Downgrade Attacks**
+1. **POODLE (Padding Oracle On Downgraded Legacy Encryption):**
+    - Imagine you're trying to connect to a website using the latest secure version of TLS. In a POODLE attack, the attacker tricks your browser into downgrading to an old, less secure version, SSL 3.0. Once you're on SSL 3.0, the attacker can easily exploit its weaknesses to intercept and read your secure communication.
+2. **FREAK (Factoring RSA Export Keys):**
+    - Here, the attacker forces your device to use a weaker form of encryption that was once used for export purposes in the past. These weak keys are much easier to break, allowing the attacker to decrypt your secure messages.
+3. **Logjam:**
+    - This attack downgrades the encryption strength during the key exchange process between your browser and the server. By making the encryption weaker, the attacker can break it more easily, allowing them to decrypt your communication.
+4. **BEAST (Browser Exploit Against SSL/TLS):**
+    - In this attack, the attacker performs a man-in-the-middle (MITM) attack and manipulates the data in transit. They exploit weaknesses in older SSL/TLS versions, allowing them to decrypt HTTPS traffic and potentially steal sensitive information like session tokens.
+5. **SLOTH (Security Losses from Obsolete and Truncated Transcript Hashes):**
+    - The attacker forces the browser to use outdated and weaker hashing algorithms. This makes it easier for them to break the encryption and gain access to your data.
+
+Each of these attacks demonstrates how attackers can manipulate encryption protocols to force systems into using less secure methods, ultimately compromising the security of the data being transmitted.
+
+## Heartbleed Attack
+
+![image](https://github.com/user-attachments/assets/3f0de9e5-1db8-4d83-8ba7-2af6dd942044)
+
+Alright, let's break down the Heartbleed vulnerability in a simple, step-by-step way.
+
+1. **Heartbeat Request**: In a normal heartbeat request, a small piece of data (payload) is sent to check if a system is active. The request says the payload is 64 KB, but the actual data sent is only 1 KB.
+2. **Memory Exposure**: The system writes this small payload into memory. Due to the mismatch in expected size, extra, unintended data from nearby memory ends up included.
+3. **Heartbeat Response**: When the system sends back the response, it sends not only the original 1 KB but also the extra 63 KB of data that was inadvertently added. This extra data could include sensitive information like passwords, keys, or personal data, exposing it to potential attackers.
+
+This vulnerability was dangerous because it allowed attackers to steal data from the memory of systems that were supposed to be secure simply by sending a malicious heartbeat request.
+
+# Hashing: What It Is and How It Works
+
+<img width="556" alt="image" src="https://github.com/user-attachments/assets/aed97d02-91de-4d13-906e-c9e9aaf1122b"> Image Credit: [Kaspersky](https://www.kaspersky.com/blog/the-wonders-of-hashing/4441/)
+
+Hashing is a cryptographic process that transforms input data (like a file or a message) into a fixed-size string of characters, usually a sequence of letters and numbers. This output is called a hash value or digest, and it's unique to each unique input. Even a small change in the input will produce a significantly different hash.
+
+**How Does Hashing Work?**
+
+1. **Input Data:** You start with data you want to secure, like a password or a file.
+2. **Hash Function:** This data is passed through a cryptographic hash function, which is a mathematical algorithm.
+3. **Output Hash:** The hash function generates a fixed-size string (hash) that represents the input data.
+    - For example, the string "Fox" might produce the hash `DFCD 3454 BBEA 788A 751A...`
+    - Adding just one more word, like "The red fox jumps over the blue dog," changes the hash to `0086 46BB FB7D CBE2 823C...`
+
+**Uses of Hashing:**
+
+- **Data Integrity:** Hashes can verify the integrity of data by comparing the original hash with a newly computed hash.
+- **Password Storage:** Hashes are used to securely store passwords.
+- **Digital Signatures:** Hashing ensures that messages or documents have not been altered.
+
+### Step-by-Step Process:
+
+1. **Start with the input:** This could be any string of text or file.
+2. **Apply a cryptographic hash function:** This could be something like SHA-256, MD5, etc.
+3. **Generate the hash:** The function converts the input into a fixed-length string of characters.
+4. **Validate data:** The hash can be compared with another hash to verify data integrity or authenticity.
+
+Hashing plays a crucial role in cybersecurity by ensuring data integrity and secure password management.
+
+## Collusion Attacks 
+
+<img width="960" alt="image" src="https://github.com/user-attachments/assets/26ecf454-360f-4918-802c-2aa6d5d2a4f4"> Image Credit: [BleepingComputer](https://www.bleepingcomputer.com/news/security/google-announces-first-ever-sha1-collision-attack/)
+
+A collision attack occurs when two different inputs produce the same hash output in a cryptographic hash function. This is problematic because hash functions are supposed to uniquely represent data. If attackers can create a collision, they could substitute malicious content for legitimate data without detection.
+
+**Example in Password Security:**
+In password hashing, if two different passwords produce the same hash, an attacker could use one password to gain access to the account protected by the other, exploiting the collision.
+
+To protect against this, modern cryptographic hash functions are designed to make collisions extremely difficult to find. The security of many systems, including digital signatures and certificates, relies on the resistance of hash functions to collision attacks.
+
+To ensure the integrity and security of hashed data, it's critical to use strong, collision-resistant hash functions like SHA-256.
+
+## Understanding Rainbow Attacks
+Rainbow attacks are a type of cryptographic attack used to crack password hashes. They involve precomputed a large number of possible hash values and then comparing them to the target hash. This method exploits the trade-off between the time required to crack a password and the storage space needed to precompute hash values.
+
+**How Rainbow Attacks Work:**
+**Hashing and Passwords:** When a user sets a password, it is typically not stored directly in databases for security reasons. Instead, the password is passed through a cryptographic hash function, which converts the password into a fixed-length string of characters (a hash).
+Hash functions are designed to be one-way, meaning it should be computationally infeasible to reverse the process and obtain the original password from its hash.
+
+**The Concept of Precomputed Tables:** Instead of trying to guess a password and compute its hash on the fly, rainbow attacks rely on precomputed tables known as rainbow tables.
+A rainbow table is a large table that maps hashes back to potential passwords. The table is generated by computing the hash for every possible password in a given set (e.g., all possible 8-character alphanumeric passwords) and storing these hash-password pairs.
+
+**Executing the Attack:** To perform a rainbow attack, an attacker compares the target hash (the hash they want to crack) against the hashes in the rainbow table. If the hash is found in the table, the corresponding password from the table is retrieved, effectively reversing the hash function.
+
+**Efficiency through Chain Reduction:** Storing the hash of every possible password for every possible hash function would require immense storage space. To reduce this, rainbow tables use a method called chain reduction.
+In this method, not all hash values are stored directly. Instead, a chain of hash-password pairs is generated using a reduction function that reduces a hash back to a potential password. The table only stores the first and last values of each chain. When an attacker needs to find a match, they regenerate the chains to find the password that corresponds to the target hash.
+
+**Vulnerabilities and Countermeasures:**
+**Salting:** A salt is a random string added to a password before it is hashed. This ensures that even if two users have the same password, their hashes will be different. Salting significantly increases the difficulty of using rainbow tables because each salt would require its own rainbow table.
+
+<img width="960" alt="image" src="https://github.com/user-attachments/assets/1ead2610-5bfc-42c7-ad26-ad001a360570"> Image Credit: [Dev Community](https://dev.to/0xog_pg/serve-your-hash-with-salt-and-pepper-for-stronger-account-security-587k)
+
+**Strong Hashing Algorithms:**
+Modern systems use stronger and more complex hashing algorithms (like bcrypt, scrypt, or Argon2) that are designed to be computationally expensive, making it infeasible to precompute hashes for all possible passwords.
+
+**Password Complexity:**
+Encouraging users to create complex passwords (with a combination of letters, numbers, and special characters) increases the number of possible hashes, thereby increasing the size and computation needed to create rainbow tables.
+
+**Why Rainbow Attacks Are Effective:**
+Rainbow attacks are effective because they exploit the fact that many systems still use unsalted or weakly hashed passwords. By precomputing hashes, attackers can save time during the actual attack, making the process of cracking passwords faster than brute-forcing them from scratch.
+
+Rainbow attacks highlight the importance of using strong cryptographic practices, such as salting and using complex hashing algorithms, to protect passwords. While rainbow tables are a powerful tool in an attacker's arsenal, modern security practices can render these attacks ineffective, ensuring that password hashes remain secure against such methods.
 
 
+![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/edd87e76-a580-41d1-b96b-d4889c73b329/cc077484-f07e-43ee-9835-246a3d77c5f2/image.png)
 
+## 1. Brute Force Attack
+* **Explanation:** A brute force attack involves trying every possible combination of passwords or keys until the correct one is found. It's a time-consuming process, especially if the key or password is long and complex.
+* **Defense:** Use strong, complex passwords and long encryption keys. Employing account lockout mechanisms after several failed attempts can also help mitigate this attack.
+
+## 2. Birthday Attack
+* **Explanation:** The birthday attack exploits the mathematics behind the birthday paradox in probability theory. It is used to find collisions in hash functions—where two different inputs produce the same hash output—much faster than by brute force.
+* **Defense:** Using hash functions with a larger output size can reduce the risk of collisions. Algorithms like SHA-256 are more resistant to birthday attacks than weaker hashes like MD5.
+
+## 3. Replay Attack
+* **Explanation:** In a replay attack, an attacker intercepts and retransmits a valid data transmission (like an authentication request) in an attempt to deceive the receiver into performing an action again. This could involve reusing valid login credentials to gain unauthorized access.
+* **Defense:** Implementing unique session tokens and using timestamps in authentication requests can help prevent replay attacks by making intercepted data useless after its initial use.
+
+* **4. Implementation Attack**
+* **Explanation:** These attacks target weaknesses in the implementation of cryptographic algorithms rather than the algorithms themselves. Examples include side-channel attacks, where attackers exploit information like power consumption or timing data to infer secret keys.
+* **Defense:** Secure coding practices, rigorous testing, and the use of hardware that prevents side-channel information leakage are essential to defending against implementation attacks.
+
+## 5. Adaptive Chosen-Plaintext Attack
+* **Explanation:** In this type of attack, the attacker can obtain ciphertexts for plaintexts of their choosing and uses this information to eventually deduce the encryption key or to decrypt specific pieces of ciphertext.
+* **Defense:** Strong encryption algorithms, such as AES, that are resistant to chosen-plaintext attacks can help prevent this kind of attack.
+
+## 6. Chosen Ciphertext Attack
+* **Explanation:** This attack occurs when an attacker can choose a ciphertext and obtain its decryption under an unknown key. The attacker uses this information to infer the secret key or plaintext for other ciphertexts.
+* **Defense:** Secure encryption schemes, like RSA with Optimal Asymmetric Encryption Padding (OAEP), are designed to be resistant to chosen-ciphertext attacks.
+
+## 7. Side-Channel Attack
+* **Explanation:** Side-channel attacks involve gathering information from the physical implementation of a cryptosystem (e.g., power consumption, electromagnetic leaks) to extract secrets like encryption keys.
+* **Defense:** Shielding hardware, masking sensitive computations, and introducing noise or randomness into the execution process can help protect against side-channel attacks.
+
+## 8. Statistical Attack
+* **Explanation:** Statistical attacks exploit statistical weaknesses in the encryption process, such as predictable patterns in the plaintext or key, to break the cipher. This is often used against poorly implemented encryption algorithms.
+* **Defense:** Use well-tested encryption algorithms with no known statistical weaknesses. Avoid using deterministic processes that could introduce patterns.
+
+## 9. Man-in-the-Middle Attack (MitM)
+* **Explanation:** A MitM attack involves an attacker intercepting and possibly altering the communication between two parties without their knowledge. The attacker can relay messages between the parties, making them believe they are communicating directly with each other.
+* **Defense:** Using strong encryption protocols like TLS/SSL, certificate validation, and mutual authentication can prevent MitM attacks.
+
+## 10. Key and Algorithm Attack
+* **Explanation:** This attack focuses on discovering weaknesses in the cryptographic keys or algorithms themselves, such as exploiting short key lengths or poorly designed algorithms to break the encryption.
+* **Defense:** Use strong, industry-standard encryption algorithms and sufficiently long keys. Regularly update and patch systems to address any vulnerabilities in cryptographic algorithms.
+
+## 11. Known-Plaintext Attack
+* **Explanation:** In a known plaintext attack, the attacker has access to both the plaintext and its corresponding ciphertext and uses this information to try to deduce the encryption key or other pieces of plaintext.
+* **Defense:** Employ strong encryption algorithms with proper key management and avoid reusing keys for multiple encryptions.
+
+## 12. Cryptanalysis
+* **Explanation:** Cryptanalysis refers to the study and techniques used to defeat cryptographic systems, often by finding weaknesses or patterns in the algorithm that can be exploited to recover the plaintext or key.
+* **Defense:** Regularly update and use well-established cryptographic algorithms that have been widely tested and proven to be secure against cryptanalysis.
+
+## 13. Collisions
+* **Explanation:** Collisions occur when two different inputs produce the same hash output. This can lead to vulnerabilities, especially in hash functions used for digital signatures and certificates.
+* **Defense:** Use collision-resistant hash functions like SHA-256 or SHA-3, which make it computationally infeasible to find two different inputs that produce the same hash.
+
+## 14. Chosen-Plaintext Attack
+* **Explanation:** In a chosen plaintext attack, the attacker can choose arbitrary plaintexts to be encrypted and obtain the corresponding ciphertexts. This information is used to find patterns or derive the encryption key.
+* **Defense:** Use encryption algorithms that are resistant to chosen-plaintext attacks, such as AES. Ensure that encryption keys are kept secret and are not reused across different sessions.
+These are some of the most common cryptographic attacks that security professionals need to be aware of when designing and implementing cryptographic systems. 
 
 
 
