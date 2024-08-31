@@ -8,3 +8,5 @@
 8. [The Illustrated TLS 1.3 Connection](https://tls13.xargs.org/)
 9. [Solving Cicada 3301](https://clevcode.org/cicada-3301/)
 10. [Steganography Online](https://stylesuxx.github.io/steganography/)
+11. [CyberChef - The Cyber Swiss Army Knife](https://gchq.github.io/CyberChef/)
+12. [LetsEncrypt](https://letsencrypt.org/getting-started/)
