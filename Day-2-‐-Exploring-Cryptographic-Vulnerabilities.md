@@ -345,8 +345,7 @@ Rainbow attacks are effective because they exploit the fact that many systems st
 
 Rainbow attacks highlight the importance of using strong cryptographic practices, such as salting and using complex hashing algorithms, to protect passwords. While rainbow tables are a powerful tool in an attacker's arsenal, modern security practices can render these attacks ineffective, ensuring that password hashes remain secure against such methods.
 
-
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/edd87e76-a580-41d1-b96b-d4889c73b329/cc077484-f07e-43ee-9835-246a3d77c5f2/image.png)
+<img width="717" alt="image" src="https://github.com/user-attachments/assets/a0dd8247-6a8d-467a-8f00-604598b9ef06">
 
 ## 1. Brute Force Attack
 * **Explanation:** A brute force attack involves trying every possible combination of passwords or keys until the correct one is found. It's a time-consuming process, especially if the key or password is long and complex.
