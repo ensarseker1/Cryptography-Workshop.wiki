@@ -10,3 +10,5 @@
 10. [Steganography Online](https://stylesuxx.github.io/steganography/)
 11. [CyberChef - The Cyber Swiss Army Knife](https://gchq.github.io/CyberChef/)
 12. [LetsEncrypt](https://letsencrypt.org/getting-started/)
+13. [OpenSSL](https://www.openssl.org/)
+14. [TLS/SSL and crypto library](https://github.com/openssl/openssl)
