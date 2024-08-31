@@ -102,10 +102,117 @@ The certificate contains details such as the issuer (the CA that issued the cert
 
 These components ensure secure communication by establishing a trusted link from your browser to the website you're visiting, ensuring the site is authentic, and encrypting data sent.
 
-# How does HTTPS work?
+# How does HTTPS Work?
 
-![image](https://github.com/user-attachments/assets/a1a0d65c-e183-43d8-bf46-9d7c4db5684a)
+![image](https://github.com/user-attachments/assets/a1a0d65c-e183-43d8-bf46-9d7c4db5684a) Image Credit: [ByteByteGo](https://www.youtube.com/watch?app=desktop&v=j9QmMEWmcfo)
 
+Let's dive into how HTTPS works by breaking down the process shown in the diagram:
+
+1. **TCP Handshake**: This is the initial step where the client and server establish a connection, setting up the necessary channels for communication.
+2. **Certificate Check**: The server sends its SSL/TLS certificate to the client, who checks this certificate against trusted Certificate Authorities (CAs) to verify the server's identity.
+3. **Key Exchange**: Using asymmetric encryption, the client and server securely exchange a session key. This key will be used to actually encode the data.
+4. **Data Transmission**: Once the session key is agreed upon, all data transmitted between the client and server is encrypted using symmetric encryption, ensuring both confidentiality and efficiency.
+
+In this setup, asymmetric encryption is used to securely exchange the session key, while symmetric encryption is used for bulk data transfer due to its speed. The session key is what allows for secure communication without requiring the heavy computation that asymmetric encryption would entail for all data.
+
+## **Understanding SSL Certificates**
+
+![image](https://github.com/user-attachments/assets/7c0fe924-59ef-46ef-953e-23034f1c26e9) Image Credit: [Coalition](https://coalitiontechnologies.com/blog/ssl-certificates-for-websites-what-are-they-and-do-you-need-one)
+
+As we’ve seen in the diagram, the process of establishing a secure connection using SSL certificates involves several key steps. First, when you type an HTTPS URL into your browser, you’re asking the website’s server to create a secure connection.
+
+The server then sends its SSL certificate along with a public key to your browser. This SSL certificate acts as a digital passport, verifying the server’s identity and ensuring that the connection is trustworthy.
+
+Next, your browser examines this certificate. It checks whether the certificate has been issued by a trusted Certificate Authority (CA), such as Symantec, DigiCert, or Let's Encrypt. This step is crucial because it helps confirm that the website you’re visiting is genuine and hasn’t been tampered with.
+
+Once the certificate is verified, your browser generates a session key, a temporary encryption key that will be used for the duration of your visit to the website. This session key is encrypted with the server's public key, ensuring that only the server can decrypt it with its private key.
+
+After the server decrypts the session key, both your browser and the server share this secret session key. This key is used to encrypt all the data transmitted between your browser and the server during your session. This means that even if someone intercepts the data, they won’t be able to read it without the session key.
+
+Finally, this secure communication allows you to safely exchange sensitive information, such as login credentials or credit card details, knowing that your data is protected from prying eyes.
+
+![image](https://github.com/user-attachments/assets/4f2c966c-447d-4f19-a79e-f173b67691dc) Image Credit: [Security Boulevard](https://securityboulevard.com/2023/10/what-is-ssl-tls/)
+
+**What is SSL?**
+SSL (Secure Sockets Layer) is the original protocol developed to secure data transmitted over the internet. It provides encryption, ensuring that the data exchanged between your web browser and the server remains private.
+
+**What is TLS?**
+TLS (Transport Layer Security) is the successor to SSL. It offers more robust security and encryption methods, addressing vulnerabilities found in SSL. Though they are often used interchangeably, TLS is the protocol in use today.
+
+**What is a Handshake?**
+The "handshake" refers to the initial exchange between a client (like your web browser) and a server when they first connect. During this process, they agree on encryption methods, authenticate each other, and securely exchange a session key used for encrypting the data transfer.
+
+**Differences Between SSL and TLS:**
+
+1. **Security**: TLS is more secure than SSL, incorporating improved encryption algorithms and key exchange methods.
+2. **Performance**: TLS generally offers better performance, with more efficient processing of encrypted data.
+3. **Compatibility**: SSL is now outdated and vulnerable, while TLS is the standard protocol supported by modern web browsers and servers.
+
+**Why and How Do We Use Them?**
+We use SSL/TLS daily when accessing websites, sending emails, or performing online transactions. Whenever you see "https://" in your browser’s address bar, TLS is likely protecting your data, ensuring that any sensitive information (like credit card details) is securely transmitted. These protocols are essential for maintaining privacy, security, and trust on the internet.
+
+<img width="393" alt="image" src="https://github.com/user-attachments/assets/6261b8d4-064e-4642-8540-3c7320e0a07d"> Image Credit: [A10 Networks](https://www.a10networks.com/glossary/key-differences-between-tls-1-2-and-tls-1-3/)
+
+Alright, let's break down the process shown in the slides using a simple analogy:
+
+Imagine you want to send a very private letter to a friend, but you’re worried that someone might intercept it. To solve this, you and your friend have special locks and keys that ensure only you two can open the letter.
+
+1. **Client Hello (Your friend saying “Hi”)**: First, your friend sends you a message saying “Hello.” In this message, your friend tells you the type of lock they have and a few other things like what methods can be used to compress the letter.
+2. **Server Hello (You saying “Hi” back)**: You reply with “Hello” as well. You also tell your friend which lock you’re going to use and send over your version of the lock.
+3. **Server Certificate (Proving you’re trustworthy)**: You send your friend a certificate that proves you’re really who you say you are. This certificate is like a badge that says, “Yes, this person is the real deal!” It’s given to you by a trusted third party.
+4. **Server Key Exchange (You sending a key)**: Now, you use the key to lock the letter, but here’s the trick: the key is created using a mix of your private information and your friend’s public information. This makes the key super strong and hard for anyone else to figure out.
+5. **Server Hello Done (You’ve finished your part)**: You let your friend know you’re done with your side of things.
+6. **Client Key Exchange (Your friend sending their key)**: Your friend does the same thing on their side. They create a key and send it back to you.
+
+**Client Key Exchange:**
+
+In this phase, the client shares its public key with the server. This key exchange is essential because it allows both parties to generate a shared secret key to encrypt the session data.
+
+**Client Encryption Keys Calculation:**
+
+Both the client and server now use their private keys and the received public keys to calculate the shared encryption key. This key is crucial for securing the communication.
+
+**Client Change Cipher Spec:**
+
+The client notifies the server that all subsequent messages will be encrypted using the newly generated keys.
+
+**Client Handshake Finished:**
+
+The client sends a final message to the server, indicating that the handshake process on its end is complete and all communication will now be encrypted.
+
+**Server Encryption Keys Calculation:**
+
+Similarly, the server calculates the encryption keys using the shared secret, ready to start secure communication.
+
+**Server Change Cipher Spec:**
+
+The server, like the client, switches to the encrypted mode for all subsequent messages.
+
+**Server Handshake Finished:**
+
+The server signals that it has also completed the handshake, and all communication from this point will be encrypted.
+
+**Client Application Data:**
+
+This is where the actual communication happens. The client sends encrypted data to the server.
+
+**Server Application Data:**
+
+The server responds with encrypted data as well.
+
+**Client Close Notify:**
+
+Finally, when the communication is finished, the client notifies the server that it is closing the secure session.
+
+This entire process ensures that the data exchanged between the client and server is secure and protected from potential eavesdroppers. The use of encryption keys derived from the exchange ensures that even if someone intercepts the data, it remains unreadable without the proper decryption keys.
+
+Now, both of you have shared enough information securely to start sending messages back and forth that only you two can read. This process of exchanging keys is called the "handshake," and it ensures that your communication remains private.
+
+By the end of this process, you and your friend have set up a secure method to talk to each other without anyone else being able to listen in. That’s essentially what happens in secure communications like HTTPS!
+
+
+> [The Illustrated TLS 1.2 Connection](https://tls12.xargs.org/) - Every byte explained and reproduced
+> [The Illustrated TLS 1.3 Connection](https://tls13.xargs.org/) - Every byte explained and reproduced
 
 
 
