@@ -1,3 +1,5 @@
+## Modular Arithmetic 
+
 Whenever you think about "time," you're actually using modular arithmetic, which handles cycles of integers and remainders much like how a clock works.
 
 <img width="385" alt="image" src="https://github.com/user-attachments/assets/683d7d04-1693-4649-9593-2d222aa13b6e">
@@ -136,7 +138,7 @@ These properties of modular arithmetic are the backbone of several encryption al
 <img width="618" alt="image" src="https://github.com/user-attachments/assets/e3a0dbf1-a26b-4976-ac58-9b155b0309d4">
 <img width="618" alt="image" src="https://github.com/user-attachments/assets/091d950c-7ed3-4e44-a305-ef21fb934a4f">
 
-**RSA Algorithm** 
+## **RSA Algorithm** 
 
 <img width="618" alt="image" src="https://github.com/user-attachments/assets/5621b6e5-9de7-4c14-9681-000b94c51a3b">
 
@@ -151,7 +153,7 @@ Example:
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/3720c651-c436-4d6a-9038-a357217af104">
 
 
-**AES Algorithm**
+## **AES Algorithm**
 
 ![image](https://github.com/user-attachments/assets/b995b355-b788-4350-8bd1-15b614fe2ed5)
 
@@ -231,3 +233,61 @@ The final round of decryption involves the same steps as the first encryption ro
 **Key Addition (AddRoundKey):** This fundamental step involves combining the state matrix with a round key to introduce key-specific information and strengthen cryptographic security.
 
 Decryption in AES involves reversing the encryption process by applying the inverse of each step, including AddRoundKey, InvShiftRows, InvSubBytes, and InvmixColumns, using the round keys in reverse order. This ensures that the original data can be securely retrieved only by those who possess the correct decryption key.
+
+## Elliptic Curve Cryptography (ECC) Algorithm
+
+After the introduction of RSA and Diffie-Hellman, researchers began exploring additional cryptographic solutions rooted in mathematics, searching for algorithms beyond factoring that could function effectively as Trapdoor Functions. In 1985, new cryptographic algorithms were proposed based on an advanced area of mathematics known as elliptic curves.
+
+But what exactly is an elliptic curve, and how does its underlying Trapdoor Function work? Unlike factoring, which most of us encountered in middle school, the mathematics of elliptic curves is less familiar and more complex. While the math and concepts might be challenging to grasp, I'll do my best to explain them in the following sections. (If it starts to get overwhelming, feel free to skip ahead to the section titled "What does it all mean.")
+
+An elliptic curve is a set of points that satisfy a particular mathematical equation. The equation for an elliptic curve typically looks like this:
+
+<img width="277" alt="image" src="https://github.com/user-attachments/assets/a2b269bb-0a5d-4402-ae83-f2d9a17faf78">
+
+This equation creates a graph that resembles the Lululemon logo turned on its side.
+
+<img width="412" alt="image" src="https://github.com/user-attachments/assets/7b49cbaa-c862-44e2-953b-b1f0026ced94">
+
+Elliptic curves can be represented in various forms, but technically, an elliptic curve is defined as the set of points that satisfy an equation involving two variables, where one variable is of degree two and the other of degree three. An elliptic curve isn’t just a visually appealing shape; it also possesses certain properties that make it well-suited for cryptography.
+
+**Unique Symmetry**
+
+Take a closer look at the elliptic curve plotted above—it has some intriguing characteristics.
+
+One of these is horizontal symmetry: any point on the curve can be reflected across the x-axis and still remain on the curve. An even more fascinating property is that any non-vertical line will intersect the curve at no more than three points.
+
+Imagine this curve as the setting for a quirky game of billiards. If you pick any two points on the curve and draw a line through them, the line will intersect the curve at exactly one additional point. In this imaginary game of billiards, you would shoot a ball from point A towards point B. When the ball hits the curve, it bounces either straight up (if it’s below the x-axis) or straight down (if it’s above the x-axis) to the opposite side of the curve.
+
+![image](https://github.com/user-attachments/assets/db69a491-01d0-42cb-a133-98c4a84c8c51)
+
+We can think of this billiards move involving two points as a "dot" operation. By "dotting" any two points on a curve, you generate a new point.
+
+
+<img width="647" alt="image" src="https://github.com/user-attachments/assets/1b9f57fa-a031-4f44-97fa-8106a48fd39b">
+
+
+It turns out that if you start with an initial point and repeatedly "dot" it with itself n times to reach a final point, figuring out 
+n when you only know the final and initial points is extremely difficult. To continue with our quirky billiards metaphor, imagine one person playing this game alone in a room for a random amount of time. It’s easy for them to keep hitting the ball according to the rules. However, if someone else enters the room later and sees where the ball ended up, even if they know all the game rules and the starting position of the ball, they can’t determine how many times the ball was struck without replaying the entire game until the ball lands at the same spot. Easy to perform but hard to reverse—this is the foundation of a very effective Trapdoor Function.
+
+Let’s Get Technical
+
+The simplified curve we've discussed is helpful for illustrating the basic concept of elliptic curves, but it doesn’t accurately represent the curves used in cryptography.
+
+For cryptographic purposes, we need to limit ourselves to numbers within a fixed range, similar to what’s done in RSA. Instead of allowing any value for the points on the curve, we restrict ourselves to whole numbers within a specific range. When computing the elliptic curve formula 
+
+<img width="160" alt="image" src="https://github.com/user-attachments/assets/c6ad55fc-0247-4688-9f59-d2e98c575b62">
+
+We use a method where numbers "roll over" when they reach a maximum value. If we choose a prime number as the maximum, the elliptic curve is known as a prime curve, which possesses excellent cryptographic properties.
+
+Here's an example of a curve
+
+<img width="147" alt="image" src="https://github.com/user-attachments/assets/1dc6681d-ccf0-41ca-84c8-b15b99252e97">
+
+plotted for all numbers within this range.
+
+<img width="564" alt="image" src="https://github.com/user-attachments/assets/9c35c4dc-ab17-45be-aca4-0fbea7254e61">
+
+The elliptic curve discrete logarithm is the challenging problem at the core of elliptic curve cryptography. Despite nearly three decades of research, mathematicians have yet to discover an algorithm that can solve this problem more efficiently than the basic, brute-force method. In other words, unlike the factoring problem, current mathematical understanding hasn't revealed any shortcuts that could weaken the security of a Trapdoor Function based on this problem. This means that, for numbers of the same size, solving elliptic curve discrete logarithms is much more difficult than factoring. Because a more computationally intensive problem leads to a stronger cryptographic system, elliptic curve cryptosystems are considered more secure and harder to break than RSA and Diffie-Hellman.
+
+
+
