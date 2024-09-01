@@ -106,5 +106,5 @@ Link: [Cryptool](https://www.cryptool.org/en/)
 * **Link:** [LetsEncrypt](https://letsencrypt.org/getting-started/)
 
 ### 28. Online Python
-Description: Build, run, and share Python code online for free with the help of online-integrated python's development environment (IDE).
-Link: [Online Python](https://www.online-python.com/)
+* **Description:** Build, run, and share Python code online for free with the help of online-integrated python's development environment (IDE).
+* **Link:** [Online Python](https://www.online-python.com/)
