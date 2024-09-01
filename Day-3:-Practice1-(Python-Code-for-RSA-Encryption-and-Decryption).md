@@ -1,6 +1,7 @@
 # Create your Own Python3 Code for the RSA Encryption and Decryption 
 
 Exercise: https://cryptobook.nakov.com/asymmetric-key-ciphers/exercises-rsa-encrypt-decrypt
+Example: https://www.geeksforgeeks.org/rsa-algorithm-cryptography/
 
 ## Step-by-Step Explanation
 * **Step 1: Import Necessary Libraries**
