@@ -161,10 +161,12 @@ AES (Advanced Encryption Standard) is a widely used encryption algorithm designe
 
 **AES Encryption Process**
 * Step 1: Initial Round - Add Round Key
+<img width="700" alt="image" src="https://github.com/user-attachments/assets/24020b38-52e2-4887-a253-9c44c69a48b6">
 
 The encryption process begins with the plaintext, which is the data you want to encrypt. The first operation in AES is called "Add Round Key." This step involves combining the plaintext with the first part of the key using an XOR operation. This step introduces key-specific information right from the start, making the encryption unique.
 
 * Step 2: Rounds 1 to 9 - Core Encryption Steps
+<img width="861" alt="image" src="https://github.com/user-attachments/assets/d05a9618-ddde-4c5a-a772-0c52cb8a3ce7">
 
 AES then proceeds through multiple rounds (typically 9 in this example), where each round involves four main steps that transform the plaintext into a more complex form:
 
@@ -183,6 +185,8 @@ AES then proceeds through multiple rounds (typically 9 in this example), where e
 These four steps are repeated across each of the first 9 rounds, with each round further transforming and securing the data.
 
 * Step 3: Final Round (Round 10)
+<img width="320" alt="image" src="https://github.com/user-attachments/assets/14d91101-3fba-4a18-927c-f8fd5eab84bd">
+
 
 The final round is similar to the previous rounds but omits the "Mix Columns" step. This ensures that the encryption process can be reversed during decryption. The steps involved are:
 
@@ -193,6 +197,8 @@ The final round is similar to the previous rounds but omits the "Mix Columns" st
 After completing this round, the data is fully encrypted, and the output is called the ciphertext.
 
 **AES Decryption Process**
+![image](https://github.com/user-attachments/assets/3c0e344c-8989-46c3-a0bd-290bfdc61972)
+
 Decryption in AES is essentially the reverse of the encryption process. It transforms the ciphertext back into the original plaintext using the same key.
 
 * Step 1: Initial Round (Reverse of Round 10)
